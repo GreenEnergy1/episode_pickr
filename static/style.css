@@ -1,0 +1,59 @@
+body {
+    font-family: 'Quicksand', Arial, sans-serif;
+    background: linear-gradient(120deg, #f8ffae 0%, #43c6ac 100%);
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+
+.card {
+    border-radius: 18px;
+    box-shadow: 0 4px 24px rgba(67, 198, 172, 0.15);
+}
+
+.btn {
+    border-radius: 30px;
+    font-weight: 600;
+    transition: transform 0.1s;
+}
+
+.btn:hover, .btn:focus {
+    transform: scale(1.05);
+    box-shadow: 0 2px 8px rgba(67, 198, 172, 0.15);
+}
+
+.navbar {
+    border-radius: 0 0 18px 18px;
+}
+
+footer {
+    background: rgba(255,255,255,0.7);
+    border-top: 1px solid #eee;
+    text-align: center;
+    padding: 1rem 0;
+    margin-top: 2rem;
+    font-size: 1rem;
+    color: #333;
+}
+
+.list-group-item {
+    border: none;
+    border-bottom: 1px solid #f0f0f0;
+    background: rgba(255,255,255,0.8);
+}
+
+.list-group-item:last-child {
+    border-bottom: none;
+}
+
+.alert {
+    border-radius: 12px;
+}
+
+h1, h2, h3, h4, h5 {
+    font-family: 'Quicksand', Arial, sans-serif;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin: 0;
+    padding: 0;
+}

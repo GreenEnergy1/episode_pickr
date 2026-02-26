@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-lg mb-4">
+            <div class="card-body">
+                <h2 class="card-title text-center mb-4">📺 Manage Shows</h2>
+                <form method="POST" class="mb-4">
+                    {{ form.hidden_tag() }}
+                    <div class="row g-2 align-items-end">
+                        <div class="col-md-4">
+                            {{ form.title.label(class="form-label") }}
+                            {{ form.title(class="form-control") }}
+                        </div>
+                        <div class="col-md-3">
+                            {{ form.seasons.label(class="form-label") }}
+                            {{ form.seasons(class="form-control") }}
+                        </div>
+                        <div class="col-md-3">
+                            {{ form.episodes_per_season.label(class="form-label") }}
+                            {{ form.episodes_per_season(class="form-control") }}
+                        </div>
+                        <div class="col-md-2 d-grid">
+                            <button type="submit" class="btn btn-success">Add Show</button>
+                        </div>
+                    </div>
+                </form>
+                {% if shows %}
+                    <ul class="list-group list-group-flush">
+                        {% for show in shows %}
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span>
+                                    <strong>{{ show.title }}</strong>
+                                    <span class="text-muted ms-2">({{ show.seasons }} seasons, {{ show.episodes_per_season }} episodes/season)</span>
+                                </span>
+                                <span>
+                                    <a href="{{ url_for('edit_show', show_id=show.id) }}" class="btn btn-outline-primary btn-sm" title="Edit Show">
+                                        ✏️ Edit
+                                    </a>
+                                </span>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <div class="alert alert-info text-center mb-0">
+                        No shows added yet.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

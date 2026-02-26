@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-lg mb-4">
+            <div class="card-body">
+                <h2 class="card-title text-center mb-4">📜 Watch History</h2>
+                {% if records %}
+                    <ul class="list-group list-group-flush">
+                        {% for rec in records %}
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span>
+                                    <strong>{{ rec.show_title }}</strong>
+                                    <span class="text-muted ms-2">Season {{ rec.season }}, Episode {{ rec.episode }}</span>
+                                </span>
+                                <span class="d-flex align-items-center">
+                                    <span class="badge bg-secondary me-2">{{ rec.timestamp.strftime('%Y-%m-%d %H:%M') if rec.timestamp else '' }}</span>
+                                    <a href="{{ url_for('add_favorite', title=rec.show_title) }}" class="btn btn-outline-warning btn-sm me-1" title="Add to Favorites">
+                                        ⭐
+                                    </a>
+                                    <a href="{{ url_for('remove_history', history_id=rec.id) }}" class="btn btn-outline-danger btn-sm me-1" title="Remove from History" onclick="return confirm('Remove this entry from your history?');">
+                                        🗑️
+                                    </a>
+                                    <a href="{{ url_for('picker') }}?show={{ rec.show_title }}" class="btn btn-outline-success btn-sm" title="Watch Again">
+                                        ▶️
+                                    </a>
+                                </span>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <div class="alert alert-info text-center mb-0">
+                        No watch history yet.<br>
+                        Try <a href="{{ url_for('picker') }}">picking an episode</a>!
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
