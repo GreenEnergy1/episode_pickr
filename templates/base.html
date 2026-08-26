@@ -47,7 +47,9 @@
               href="{{ url_for('dashboard') }}"
               ><i class="fa-solid fa-gamepad"></i> Dashboard</a
             >
-            <a class="btn btn-outline-success mx-1" href="{{ url_for('picker') }}"
+            <a
+              class="btn btn-outline-success mx-1"
+              href="{{ url_for('picker') }}"
               ><i class="fa-solid fa-dice"></i> Pick</a
             >
             <a
@@ -69,11 +71,15 @@
               >
               {% endif %}
             </div>
-            <a class="btn btn-outline-danger mx-1" href="{{ url_for('logout') }}"
+            <a
+              class="btn btn-outline-danger mx-1"
+              href="{{ url_for('logout') }}"
               ><i class="fa-solid fa-power-off"></i> Logout</a
             >
             {% else %}
-            <a class="btn btn-outline-primary mx-1" href="{{ url_for('login') }}"
+            <a
+              class="btn btn-outline-primary mx-1"
+              href="{{ url_for('login') }}"
               ><i class="fa-solid fa-right-to-bracket"></i> Login</a
             >
             <a class="btn btn-success mx-1" href="{{ url_for('register') }}"

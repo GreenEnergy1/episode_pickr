@@ -5,14 +5,19 @@
       <div class="card-body text-center">
         <h1 class="card-title mb-3">Welcome, {{ current_user.username }}!</h1>
         <p class="lead mb-4">Ready to discover something new to watch?</p>
-        <div class="dashboard-controls d-none d-md-flex justify-content-center flex-wrap gap-3 mb-4">
+        <div
+          class="dashboard-controls d-none d-md-flex justify-content-center flex-wrap gap-3 mb-4"
+        >
           <a href="{{ url_for('picker') }}" class="btn btn-primary btn-lg">
             <i class="fa-solid fa-dice"></i> Pick a Random Episode
           </a>
           <a href="{{ url_for('favorites') }}" class="btn btn-warning btn-lg">
             <i class="fa-solid fa-star"></i> My Favorites
           </a>
-          <a href="{{ url_for('history') }}" class="btn btn-info btn-lg text-white">
+          <a
+            href="{{ url_for('history') }}"
+            class="btn btn-info btn-lg text-white"
+          >
             <i class="fa-solid fa-clock-rotate-left"></i> History
           </a>
           {% if current_user.role in ['admin', 'dev'] %}

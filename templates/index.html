@@ -3,7 +3,10 @@
   <div class="eyebrow">
     <i class="fa-solid fa-circle"></i> CHANNEL 01 / READY
   </div>
-  <h1 class="display-4 mb-3">PRESS PLAY.<br />GET LUCKY.</h1>
+  <div class="home-hero-heading">
+    <h1 class="display-4 mb-3">PRESS PLAY.<br />GET LUCKY.</h1>
+    <span class="hero-channel">EP-01</span>
+  </div>
   <p class="lead mb-4">
     Your personal late-night broadcast for impossible watch decisions.
   </p>
@@ -23,4 +26,35 @@
   >
   {% endif %}
 </div>
+<div class="home-console" aria-label="Episode Pickr broadcast status">
+  <div class="console-readout">
+    <span class="console-label">MODE</span>
+    <strong>RANDOM ACCESS</strong>
+  </div>
+  <div class="console-readout">
+    <span class="console-label">MEMORY</span>
+    <strong>WATCH HISTORY ON</strong>
+  </div>
+  <div class="console-readout console-readout-live">
+    <span class="console-label">SIGNAL</span>
+    <strong><i class="fa-solid fa-circle"></i> LIVE</strong>
+  </div>
+</div>
+<section class="home-manifest">
+  <div>
+    <span class="manifest-index">01</span>
+    <h2>THE PICKER</h2>
+    <p>One button. One episode. No more scrolling forever.</p>
+  </div>
+  <div>
+    <span class="manifest-index">02</span>
+    <h2>THE ARCHIVE</h2>
+    <p>Favorites and history stay close for the next broadcast.</p>
+  </div>
+  <div>
+    <span class="manifest-index">03</span>
+    <h2>THE SIGNAL</h2>
+    <p>A small, focused watch queue built for TV fans.</p>
+  </div>
+</section>
 {% endblock %}
