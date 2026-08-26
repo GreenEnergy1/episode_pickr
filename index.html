@@ -4,19 +4,11 @@
     <meta charset="utf-8" />
     <link rel="icon" href="icon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="Episode Pickr is a personal broadcast console for choosing what to watch next."
-    />
     <title>Episode Pickr | Your Next Watch</title>
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-    />
+
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
+
     <style>
       :root {
         --night: #11152b;
@@ -30,127 +22,76 @@
         --line: #424a70;
       }
 
-      * {
-        box-sizing: border-box;
-      }
-     html, body {
-  max-width: 100%;
-  overflow-x: hidden;
-}
+      * { box-sizing: border-box; }
 
-      html {
-        scroll-behavior: smooth;
+      html, body {
+        margin: 0;
+        max-width: 100%;
+        overflow-x: hidden;
       }
 
       body {
         background: var(--night);
         color: var(--screen);
         font-family: "VT323", monospace;
-        font-size: 21px;
+        font-size: clamp(16px, 4vw, 21px);
         line-height: 1.2;
-        margin: 0;
-        min-height: 100vh;
       }
 
       body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
         background: repeating-linear-gradient(
           0deg,
-          rgba(255, 255, 255, 0.035) 0,
-          rgba(255, 255, 255, 0.035) 1px,
+          rgba(255,255,255,0.035) 0,
+          rgba(255,255,255,0.035) 1px,
           transparent 1px,
           transparent 4px
         );
-        content: "";
-        inset: 0;
-        pointer-events: none;
-        position: fixed;
-        z-index: 5;
-      }
-
-      a {
-        color: inherit;
       }
 
       .page-shell {
-        margin: 0 auto;
         max-width: 1240px;
-        padding: 0 2rem;
+        margin: 0 auto;
+        padding: 0 clamp(1rem, 4vw, 2rem);
       }
 
       .site-header {
-        align-items: center;
-        border-bottom: 2px solid var(--line);
         display: flex;
         justify-content: space-between;
+        align-items: center;
         padding: 1.25rem 0;
+        border-bottom: 2px solid var(--line);
+        flex-wrap: wrap;
+        gap: 0.5rem;
       }
 
       .brand {
-        color: var(--screen);
-        font-family: "Press Start 2P", monospace;
+        font-family: "Press Start 2P";
         font-size: 0.85rem;
         text-decoration: none;
       }
 
-      .brand i {
-        color: var(--pink);
-        margin-right: 0.45rem;
-      }
-
-      .header-status,
-      .eyebrow,
-      .console-label,
-      .manifest-index {
-        color: var(--cyan);
-        font-family: "Press Start 2P", monospace;
-        font-size: 0.55rem;
-        letter-spacing: 0.04em;
-      }
-
-      .header-status i {
-        color: var(--yellow);
-        font-size: 0.45rem;
-        margin-right: 0.3rem;
-      }
-
       .hero {
-        align-items: end;
         display: grid;
-        gap: 3rem;
-        grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
-        min-height: 600px;
-        padding: 6rem 0 5rem;
-      }
-
-      .hero-copy {
-        max-width: 760px;
-      }
-
-      .eyebrow {
-        color: var(--yellow);
-        margin-bottom: 1.8rem;
-      }
-
-      h1,
-      h2,
-      h3 {
-        font-family: "Press Start 2P", monospace;
-        letter-spacing: 0;
-        line-height: 1.35;
-        margin: 0;
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+        gap: 2rem;
+        padding: 4rem 0;
       }
 
       h1 {
-        color: var(--screen);
-        font-size: clamp(2.2rem, 6vw, 5.6rem);
-        max-width: 850px;
+        font-family: "Press Start 2P";
+        font-size: clamp(1.8rem, 8vw, 5.6rem);
+        line-height: 1.2;
+        word-break: break-word;
       }
 
       .hero-copy p {
+        font-size: clamp(1.1rem, 4vw, 1.55rem);
         color: var(--muted);
-        font-size: 1.55rem;
-        margin: 2rem 0;
-        max-width: 590px;
+        max-width: 100%;
       }
 
       .actions {
@@ -160,22 +101,14 @@
       }
 
       .button {
-        border: 3px solid var(--screen);
-        box-shadow: 4px 4px 0 var(--pink);
         display: inline-block;
-        font-family: "Press Start 2P", monospace;
+        border: 3px solid var(--screen);
+        padding: 1rem;
+        font-family: "Press Start 2P";
         font-size: 0.65rem;
-        padding: 1rem 1.15rem;
-        text-decoration: none;
-        transition:
-          transform 0.12s,
-          box-shadow 0.12s;
-      }
-
-      .button:hover,
-      .button:focus-visible {
-        box-shadow: 1px 1px 0 var(--pink);
-        transform: translate(3px, 3px);
+        max-width: 100%;
+        text-align: center;
+        box-shadow: 4px 4px 0 var(--pink);
       }
 
       .button-primary {
@@ -184,283 +117,148 @@
         color: var(--ink);
       }
 
-      .button-secondary {
-        background: transparent;
-        color: var(--screen);
-      }
-
       .signal-card {
         background: var(--pink);
         border: 4px solid var(--screen);
-        box-shadow: 10px 10px 0 var(--cyan);
-        color: var(--ink);
         padding: 1.25rem;
-        transform: rotate(1deg);
-      }
-
-      .signal-card-top,
-      .signal-card-row {
-        align-items: center;
-        display: flex;
-        justify-content: space-between;
-      }
-
-      .signal-card-top {
-        border-bottom: 3px solid var(--ink);
-        font-family: "Press Start 2P", monospace;
-        font-size: 0.6rem;
-        padding-bottom: 1rem;
-      }
-
-      .signal-card-top i {
-        color: var(--screen);
-      }
-
-      .signal-card h2 {
-        font-size: 1rem;
-        margin: 2rem 0 0.5rem;
-      }
-
-      .signal-card p {
-        font-size: 1.25rem;
-        margin: 0 0 2rem;
-      }
-
-      .signal-card-row {
-        border-top: 2px solid rgba(24, 32, 58, 0.45);
-        font-family: "Press Start 2P", monospace;
-        font-size: 0.52rem;
-        padding: 0.8rem 0 0.15rem;
-      }
-
-      .signal-card-row strong {
-        color: var(--screen);
+        max-width: 100%;
       }
 
       .console {
-        border-bottom: 2px solid var(--line);
-        border-top: 2px solid var(--line);
         display: grid;
         grid-template-columns: repeat(3, 1fr);
+        border-top: 2px solid var(--line);
+        border-bottom: 2px solid var(--line);
       }
 
       .console-item {
+        padding: 1rem;
         border-right: 2px solid var(--line);
-        display: flex;
-        flex-direction: column;
-        gap: 0.5rem;
-        padding: 1.25rem 1rem;
       }
 
-      .console-item:last-child {
-        border-right: 0;
-      }
-
-      .console-item strong {
-        color: var(--screen);
-        font-family: "Press Start 2P", monospace;
-        font-size: 0.65rem;
-      }
-
-      .console-item strong i {
-        color: var(--pink);
-        font-size: 0.5rem;
-        margin-right: 0.25rem;
-      }
+      .console-item:last-child { border-right: none; }
 
       .manifest {
         display: grid;
-        gap: 2rem;
         grid-template-columns: repeat(3, 1fr);
-        padding: 6rem 0;
-      }
-
-      .manifest article {
-        border-top: 3px solid var(--cyan);
-        padding-top: 1rem;
-      }
-
-      .manifest h2 {
-        color: var(--screen);
-        font-size: 0.85rem;
-        margin: 1rem 0;
+        gap: 2rem;
+        padding: 4rem 0;
       }
 
       .manifest p {
-        color: var(--muted);
-        font-size: 1.3rem;
-        margin: 0;
-        max-width: 280px;
+        max-width: 100%;
       }
 
       .site-footer {
-        border-top: 2px solid var(--line);
-        color: var(--muted);
         display: flex;
-        font-size: 1rem;
         justify-content: space-between;
-        padding: 1.5rem 0 2rem;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        padding: 1.5rem 0;
+        border-top: 2px solid var(--line);
       }
 
-      .site-footer strong {
-        color: var(--cyan);
-        font-family: "Press Start 2P", monospace;
-        font-size: 0.55rem;
-      }
-
+      /* MOBILE */
       @media (max-width: 760px) {
-        .page-shell {
-          padding: 0 1.25rem;
-        }
-
-        .site-header {
-          align-items: flex-start;
-          flex-direction: column;
-          gap: 1rem;
-        }
 
         .hero {
           display: block;
-          min-height: auto;
-          padding: 4rem 0 3rem;
-        }
-
-        h1 {
-          font-size: clamp(2rem, 12vw, 3.2rem);
-        }
-
-        .hero-copy p {
-          font-size: 1.35rem;
+          padding: 3rem 0;
         }
 
         .signal-card {
-          margin: 4rem 0 1rem;
+          margin-top: 2rem;
         }
 
-        .console,
-        .manifest {
+        .actions {
+          flex-direction: column;
+        }
+
+        .button {
+          width: 100%;
+        }
+
+        .console {
           grid-template-columns: 1fr;
         }
 
         .console-item {
+          border-right: none;
           border-bottom: 2px solid var(--line);
-          border-right: 0;
         }
 
         .console-item:last-child {
-          border-bottom: 0;
+          border-bottom: none;
         }
 
         .manifest {
-          gap: 2.5rem;
-          padding: 4rem 0;
+          grid-template-columns: 1fr;
         }
 
-        .site-footer {
-          align-items: flex-start;
-          flex-direction: column;
-          gap: 0.75rem;
+        body::before {
+          display: none;
         }
       }
     </style>
   </head>
+
   <body>
     <div class="page-shell">
+
       <header class="site-header">
-        <a class="brand" href="/"
-          ><i class="fa-solid fa-play"></i> EPISODE PICKR</a
-        >
-        <span class="header-status"
-          ><i class="fa-solid fa-circle"></i> CHANNEL 01 / ONLINE</span
-        >
+        <a class="brand" href="#"><i class="fa-solid fa-play"></i> EPISODE PICKR</a>
+        <span>CHANNEL 01 / ONLINE</span>
       </header>
 
       <main>
-        <section class="hero" aria-labelledby="product-title">
+        <section class="hero">
           <div class="hero-copy">
-            <div class="eyebrow">YOUR PERSONAL WATCH BROADCAST</div>
-            <h1 id="product-title">STOP SCROLLING.<br />START WATCHING.</h1>
+            <h1>STOP SCROLLING.<br>START WATCHING.</h1>
             <p>
               Episode Pickr cuts through the endless queue and sends one
               unwatched episode straight to your screen.
             </p>
+
             <div class="actions">
-              <a
-                class="button button-primary"
-                href="https://github.com/GreenEnergy1/episode_pickr"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <i class="fa-brands fa-github"></i> VIEW THE REPO
+              <a class="button button-primary" href="#">
+                VIEW THE REPO
               </a>
             </div>
           </div>
 
-          <aside class="signal-card" aria-label="Episode Pickr product status">
-            <div class="signal-card-top">
-              <span>EP-01 / PICK CONSOLE</span>
-              <i class="fa-solid fa-satellite-dish"></i>
-            </div>
+          <div class="signal-card">
             <h2>NO REPEATS.</h2>
             <p>Your watch history keeps every pick moving forward.</p>
-            <div class="signal-card-row">
-              <span>QUEUE</span><strong>READY</strong>
-            </div>
-            <div class="signal-card-row">
-              <span>MODE</span><strong>RANDOM</strong>
-            </div>
-            <div class="signal-card-row">
-              <span>STATUS</span><strong>ON AIR</strong>
-            </div>
-          </aside>
-        </section>
-
-        <section class="console" aria-label="Product status">
-          <div class="console-item">
-            <span class="console-label">01 / PICK</span>
-            <strong>ONE EPISODE</strong>
-          </div>
-          <div class="console-item">
-            <span class="console-label">02 / REMEMBER</span>
-            <strong>NO REPLAYS</strong>
-          </div>
-          <div class="console-item">
-            <span class="console-label">03 / RETURN</span>
-            <strong><i class="fa-solid fa-circle"></i> ANY SCREEN</strong>
           </div>
         </section>
 
-        <section class="manifest" aria-label="Product features">
-          <article>
-            <span class="manifest-index">A / THE PICKER</span>
+        <section class="console">
+          <div class="console-item">ONE EPISODE</div>
+          <div class="console-item">NO REPLAYS</div>
+          <div class="console-item">ANY SCREEN</div>
+        </section>
+
+        <section class="manifest">
+          <div>
             <h2>PRESS PLAY</h2>
-            <p>
-              A fast random pick for the nights when every choice feels like
-              work.
-            </p>
-          </article>
-          <article>
-            <span class="manifest-index">B / THE ARCHIVE</span>
+            <p>A fast random pick for when choice feels like work.</p>
+          </div>
+          <div>
             <h2>KEEP SCORE</h2>
-            <p>
-              Favorites and watch history give your queue a memory of its own.
-            </p>
-          </article>
-          <article>
-            <span class="manifest-index">C / THE CHANNEL</span>
+            <p>Your queue remembers everything.</p>
+          </div>
+          <div>
             <h2>STAY TUNED</h2>
-            <p>
-              Save shows, browse individual episodes, and keep the broadcast
-              moving.
-            </p>
-          </article>
+            <p>Keep the broadcast moving.</p>
+          </div>
         </section>
       </main>
 
       <footer class="site-footer">
-        <span>EPISODE PICKR &middot; ON AIR FOR TV FANS</span>
-        <strong><i class="fa-solid fa-circle"></i> SIGNAL ACTIVE</strong>
+        <span>EPISODE PICKR · ON AIR</span>
+        <span>SIGNAL ACTIVE</span>
       </footer>
+
     </div>
   </body>
 </html>
