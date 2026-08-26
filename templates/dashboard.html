@@ -1,117 +1,165 @@
-{% extends 'base.html' %}
-
-{% block content %}
+{% extends 'base.html' %} {% block content %}
 <div class="row justify-content-center">
-    <div class="col-md-8">
-        <div class="card shadow-lg mb-4">
-            <div class="card-body text-center">
-                <h1 class="card-title mb-3">Welcome, {{ current_user.username }}!</h1>
-                <p class="lead mb-4">Ready to discover something new to watch?</p>
-                <div class="d-flex justify-content-center flex-wrap gap-3 mb-4">
-                    <a href="{{ url_for('picker') }}" class="btn btn-primary btn-lg">
-                        <span class="me-2">🎲</span>Pick a Random Episode
-                    </a>
-                    <a href="{{ url_for('favorites') }}" class="btn btn-warning btn-lg">
-                        <span class="me-2">⭐</span>My Favorites
-                    </a>
-                    <a href="{{ url_for('history') }}" class="btn btn-info btn-lg text-white">
-                        <span class="me-2">📜</span>History
-                    </a>
-                    {% if current_user.role in ['admin', 'dev'] %}
-                        <a href="{{ url_for('shows') }}" class="btn btn-success btn-lg">
-                            <span class="me-2">➕</span>Manage Shows
-                        </a>
-                    {% endif %}
-                    {% if current_user.role == 'admin' %}
-                        <a href="{{ url_for('users') }}" class="btn btn-dark btn-lg">
-                            <span class="me-2">👥</span>Manage Users
-                        </a>
-                    {% endif %}
-                </div>
-                <hr>
-                <h3 class="mb-3">Or pick a show, season, and episode:</h3>
-                {% if shows %}
-                    <form method="get" action="{{ url_for('picker') }}" class="mb-3">
-                        <div class="row g-2 align-items-end justify-content-center">
-                            <div class="col-md-4">
-                                <select name="show" id="showSelect" class="form-select" required onchange="updateSeasonsEpisodes()">
-                                    <option value="" disabled selected>Select Show</option>
-                                    {% for show in shows %}
-                                        <option value="{{ show.title }}"
-                                            data-seasons="{{ show.seasons }}"
-                                            data-episodes="{{ show.episodes_per_season }}">
-                                            {{ show.title }}
-                                        </option>
-                                    {% endfor %}
-                                </select>
-                            </div>
-                            <div class="col-md-3">
-                                <select name="season" id="seasonSelect" class="form-select" required disabled>
-                                    <option value="" disabled selected>Season</option>
-                                </select>
-                            </div>
-                            <div class="col-md-3">
-                                <select name="episode" id="episodeSelect" class="form-select" required disabled>
-                                    <option value="" disabled selected>Episode</option>
-                                </select>
-                            </div>
-                            <div class="col-md-2 d-grid">
-                                <button type="submit" class="btn btn-primary" id="pickBtn" disabled>Pick</button>
-                            </div>
-                        </div>
-                    </form>
-                    <div class="list-group">
-                        {% for show in shows %}
-                            <a href="{{ url_for('picker') }}?show={{ show.title }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
-                                <span>{{ show.title }}</span>
-                                <span class="badge bg-primary rounded-pill">{{ show.seasons }} seasons</span>
-                            </a>
-                        {% endfor %}
-                    </div>
-                {% else %}
-                    <div class="alert alert-info mt-3">
-                        No shows available yet.
-                    </div>
-                {% endif %}
-            </div>
+  <div class="col-md-8">
+    <div class="card shadow-lg mb-4">
+      <div class="card-body text-center">
+        <h1 class="card-title mb-3">Welcome, {{ current_user.username }}!</h1>
+        <p class="lead mb-4">Ready to discover something new to watch?</p>
+        <div class="dashboard-controls d-none d-md-flex justify-content-center flex-wrap gap-3 mb-4">
+          <a href="{{ url_for('picker') }}" class="btn btn-primary btn-lg">
+            <i class="fa-solid fa-dice"></i> Pick a Random Episode
+          </a>
+          <a href="{{ url_for('favorites') }}" class="btn btn-warning btn-lg">
+            <i class="fa-solid fa-star"></i> My Favorites
+          </a>
+          <a href="{{ url_for('history') }}" class="btn btn-info btn-lg text-white">
+            <i class="fa-solid fa-clock-rotate-left"></i> History
+          </a>
+          {% if current_user.role in ['admin', 'dev'] %}
+          <a href="{{ url_for('shows') }}" class="btn btn-success btn-lg">
+            <i class="fa-solid fa-tv"></i> Manage Shows
+          </a>
+          {% endif %} {% if current_user.role == 'admin' %}
+          <a href="{{ url_for('users') }}" class="btn btn-dark btn-lg">
+            <i class="fa-solid fa-users"></i> Manage Users
+          </a>
+          {% endif %}
         </div>
+        <hr />
+        <h3 class="mb-3">Or pick a show, season, and episode:</h3>
+        {% if shows %}
+        <form method="get" action="{{ url_for('picker') }}" class="mb-3">
+          <div class="row g-2 align-items-end justify-content-center">
+            <div class="col-md-4">
+              <select
+                name="show"
+                id="showSelect"
+                class="form-select"
+                required
+                onchange="updateSeasonsEpisodes()"
+              >
+                <option value="" disabled selected>Select Show</option>
+                {% for show in shows %}
+                <option
+                  value="{{ show.title }}"
+                  data-seasons="{{ show.seasons }}"
+                  data-episodes="{{ show.episodes_per_season }}"
+                >
+                  {{ show.title }}
+                </option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-md-3">
+              <select
+                name="season"
+                id="seasonSelect"
+                class="form-select"
+                required
+                disabled
+              >
+                <option value="" disabled selected>Season</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <select
+                name="episode"
+                id="episodeSelect"
+                class="form-select"
+                required
+                disabled
+              >
+                <option value="" disabled selected>Episode</option>
+              </select>
+            </div>
+            <div class="col-md-2 d-grid">
+              <button
+                type="submit"
+                class="btn btn-primary"
+                id="pickBtn"
+                disabled
+              >
+                Pick
+              </button>
+            </div>
+          </div>
+        </form>
+        <div class="list-group">
+          {% for show in shows %}
+          <a
+            href="{{ url_for('picker') }}?show={{ show.title }}"
+            class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
+          >
+            <span>{{ show.title }}</span>
+            <span class="badge bg-primary rounded-pill"
+              >{{ show.seasons }} seasons</span
+            >
+          </a>
+          <details class="episode-links">
+            <summary>Browse episodes</summary>
+            {% for season in range(1, show.seasons + 1) %}
+            <div class="episode-season">
+              <strong>Season {{ season }}</strong>
+              <div class="episode-grid">
+                {% for episode in range(1, show.episodes_per_season + 1) %}
+                <a
+                  href="{{ url_for('picker', show=show.title, season=season, episode=episode) }}"
+                  class="episode-link"
+                  >E{{ episode }}</a
+                >
+                {% endfor %}
+              </div>
+            </div>
+            {% endfor %}
+          </details>
+          {% endfor %}
+        </div>
+        {% else %}
+        <div class="alert alert-info mt-3">No shows available yet.</div>
+        {% endif %}
+      </div>
     </div>
+  </div>
 </div>
 <script>
-function updateSeasonsEpisodes() {
-    const showSelect = document.getElementById('showSelect');
-    const seasonSelect = document.getElementById('seasonSelect');
-    const episodeSelect = document.getElementById('episodeSelect');
-    const pickBtn = document.getElementById('pickBtn');
+  function updateSeasonsEpisodes() {
+    const showSelect = document.getElementById("showSelect");
+    const seasonSelect = document.getElementById("seasonSelect");
+    const episodeSelect = document.getElementById("episodeSelect");
+    const pickBtn = document.getElementById("pickBtn");
     const selectedOption = showSelect.options[showSelect.selectedIndex];
     if (!selectedOption) return;
 
-    const seasons = parseInt(selectedOption.getAttribute('data-seasons')) || 0;
-    const episodes = parseInt(selectedOption.getAttribute('data-episodes')) || 0;
+    const seasons = parseInt(selectedOption.getAttribute("data-seasons")) || 0;
+    const episodes =
+      parseInt(selectedOption.getAttribute("data-episodes")) || 0;
 
     // Populate seasons
-    seasonSelect.innerHTML = '<option value="" disabled selected>Season</option>';
+    seasonSelect.innerHTML =
+      '<option value="" disabled selected>Season</option>';
     for (let i = 1; i <= seasons; i++) {
-        seasonSelect.innerHTML += `<option value="${i}">${i}</option>`;
+      seasonSelect.innerHTML += `<option value="${i}">${i}</option>`;
     }
     seasonSelect.disabled = false;
-    episodeSelect.innerHTML = '<option value="" disabled selected>Episode</option>';
+    episodeSelect.innerHTML =
+      '<option value="" disabled selected>Episode</option>';
     episodeSelect.disabled = true;
     pickBtn.disabled = true;
 
-    seasonSelect.onchange = function() {
-        // Populate episodes
-        episodeSelect.innerHTML = '<option value="" disabled selected>Episode</option>';
-        for (let j = 1; j <= episodes; j++) {
-            episodeSelect.innerHTML += `<option value="${j}">${j}</option>`;
-        }
-        episodeSelect.disabled = false;
-        pickBtn.disabled = true;
+    seasonSelect.onchange = function () {
+      // Populate episodes
+      episodeSelect.innerHTML =
+        '<option value="" disabled selected>Episode</option>';
+      for (let j = 1; j <= episodes; j++) {
+        episodeSelect.innerHTML += `<option value="${j}">${j}</option>`;
+      }
+      episodeSelect.disabled = false;
+      pickBtn.disabled = true;
     };
 
-    episodeSelect.onchange = function() {
-        pickBtn.disabled = !episodeSelect.value;
+    episodeSelect.onchange = function () {
+      pickBtn.disabled = !episodeSelect.value;
     };
-}
+  }
 </script>
 {% endblock %}

@@ -1,4 +1,5 @@
 import random
+from datetime import datetime
 from flask import Flask, render_template, redirect, url_for, flash, request
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager, login_user, logout_user, login_required, current_user
@@ -14,6 +15,10 @@ db.init_app(app)
 
 login_manager = LoginManager(app)
 login_manager.login_view = "login"
+
+@app.context_processor
+def inject_current_year():
+    return {"current_year": datetime.now().year}
 
 @login_manager.user_loader
 def load_user(user_id):
@@ -73,14 +78,56 @@ def dashboard():
 @app.route("/picker")
 @login_required
 def picker():
-    shows = Show.query.all()
+    requested_show = request.args.get("show")
+    requested_season = request.args.get("season", type=int)
+    requested_episode = request.args.get("episode", type=int)
+    if requested_show:
+        shows = Show.query.filter_by(title=requested_show).all()
+        if not shows:
+            flash("Show not found.", "warning")
+            return redirect(url_for("favorites"))
+    else:
+        shows = Show.query.all()
+
     if not shows:
         flash("No shows available", "warning")
         return redirect(url_for("dashboard"))
 
-    show = random.choice(shows)
-    season = random.randint(1, show.seasons)
-    episode = random.randint(1, show.episodes_per_season)
+    if (requested_season is None) != (requested_episode is None):
+        flash("Both season and episode are required.", "warning")
+        return redirect(url_for("dashboard"))
+
+    watched = {
+        (record.show_title, record.season, record.episode)
+        for record in History.query.filter_by(user_id=current_user.id).all()
+    }
+    unwatched_episodes = [
+        (show, season, episode)
+        for show in shows
+        for season in range(1, show.seasons + 1)
+        for episode in range(1, show.episodes_per_season + 1)
+        if (show.title, season, episode) not in watched
+    ]
+
+    if requested_season is not None:
+        show = shows[0]
+        selected_episode = (show.title, requested_season, requested_episode)
+        if not (
+            1 <= requested_season <= show.seasons
+            and 1 <= requested_episode <= show.episodes_per_season
+        ):
+            flash("That episode does not exist.", "warning")
+            return redirect(url_for("dashboard"))
+        if selected_episode in watched:
+            flash("You have already watched that episode.", "info")
+            return redirect(url_for("dashboard"))
+        season, episode = requested_season, requested_episode
+    else:
+        if not unwatched_episodes:
+            flash("You have watched every available episode for this selection.", "info")
+            return redirect(url_for("favorites" if requested_show else "dashboard"))
+
+        show, season, episode = random.choice(unwatched_episodes)
 
     history = History(user_id=current_user.id, show_title=show.title, season=season, episode=episode)
     db.session.add(history)
@@ -103,6 +150,13 @@ def favorites():
 @app.route("/add_favorite/<title>")
 @login_required
 def add_favorite(title):
+    existing = Favorite.query.filter_by(
+        user_id=current_user.id, show_title=title
+    ).first()
+    if existing:
+        flash("That show is already in your favorites.", "info")
+        return redirect(url_for("favorites"))
+
     fav = Favorite(user_id=current_user.id, show_title=title)
     db.session.add(fav)
     db.session.commit()
@@ -224,4 +278,6 @@ def delete_user(user_id):
     return redirect(url_for("users"))
 
 if __name__ == "__main__":
-    app.run(debug=False)
+    from waitress import serve
+
+    serve(app, host="0.0.0.0", port=5000)

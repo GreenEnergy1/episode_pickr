@@ -6,10 +6,13 @@ A Flask web application that helps you pick random TV show episodes to watch. Ne
 
 - **User Authentication**: Register and log in to your account
 - **Episode Picker**: Get a random episode suggestion from your favorite shows
-- **Favorites Management**: Mark shows as favorites for quick access
-- **Watch History**: Track which episodes you've picked
+- **Favorites Management**: Save shows for quick access without duplicate entries
+- **Watch History**: Track picked episodes and avoid replaying watched episodes
+- **Episode Browser**: Open an individual show, season, and episode from the dashboard
+- **Responsive Navigation**: Use the desktop controls or mobile hamburger drawer
 - **Admin Dashboard**: Administrators can manage shows and user roles
 - **Role-Based Access Control**: Different permissions for regular users and admins
+- **Custom Theme**: Change the visual style through CSS variables and selectors
 
 ## Requirements
 
@@ -21,24 +24,28 @@ A Flask web application that helps you pick random TV show episodes to watch. Ne
 ### Quick Start
 
 **On Linux/macOS:**
+
 ```bash
 ./run.sh
 ```
 
 **On Windows:**
+
 ```bash
 run.bat
 ```
 
 **On Fish shell:**
+
 ```bash
 ./run.fish
 ```
 
 These scripts will:
+
 1. Create a Python virtual environment (if needed)
 2. Install all dependencies from `requirements.txt`
-3. Start the Flask application
+3. Start the persistent Waitress application server
 
 The app will be available at `http://0.0.0.0:5000`
 
@@ -59,6 +66,8 @@ pip install -r requirements.txt
 # Run the app
 python app.py
 ```
+
+For Windows PowerShell, activate the environment with `venv\Scripts\Activate.ps1`.
 
 ## Project Structure
 
@@ -93,9 +102,13 @@ The application uses SQLite for local development. The database file (`database.
 1. **Register**: Create a new account with a username and password
 2. **Login**: Sign in with your credentials
 3. **Add Shows**: If you're an admin, add TV shows to the database
-4. **Pick Episodes**: Use the picker to get a random episode suggestion
-5. **Manage Favorites**: Save and organize your favorite shows
-6. **View History**: See all episodes you've picked
+4. **Pick Episodes**: Use the picker to get a random unwatched episode
+5. **Browse Episodes**: Expand a show on the dashboard and choose a specific episode
+6. **Manage Favorites**: Add shows from watch history and pick from favorites
+7. **View History**: See picked episodes, mark shows as favorites, or remove records
+
+The picker accepts direct episode links in this format:
+`/picker?show=Show%20Name&season=1&episode=2`. A watched episode cannot be selected again.
 
 ## Configuration
 
@@ -110,4 +123,5 @@ Configuration is set in `config.py`. Key settings:
 - The first registered user is automatically assigned the "admin" role
 - Subsequent users are assigned the "user" role by default
 - Admins can promote/demote users or delete accounts
-- The application runs in debug mode set to `False` by default
+- The application runs through Waitress on port `5000` for a persistent production-style process
+- See [THEMING.md](THEMING.md) for visual customization guidance

@@ -1,15 +1,26 @@
-{% extends 'base.html' %}
-
-{% block content %}
-<div class="jumbotron text-center py-5" style="background: linear-gradient(90deg, #f8ffae 0%, #43c6ac 100%); border-radius: 20px;">
-    <h1 class="display-4 mb-3">Welcome to Episode Picker!</h1>
-    <p class="lead mb-4">Not sure what to watch? Let us pick a random episode for you from your favorite shows.</p>
-    {% if not current_user.is_authenticated %}
-        <a href="{{ url_for('register') }}" class="btn btn-success btn-lg mx-2">Get Started</a>
-        <a href="{{ url_for('login') }}" class="btn btn-outline-primary btn-lg mx-2">Login</a>
-    {% else %}
-        <a href="{{ url_for('picker') }}" class="btn btn-primary btn-lg mx-2">Pick an Episode</a>
-        <a href="{{ url_for('favorites') }}" class="btn btn-warning btn-lg mx-2">My Favorites</a>
-    {% endif %}
+{% extends 'base.html' %} {% block content %}
+<div class="jumbotron text-center py-5 home-hero">
+  <div class="eyebrow">
+    <i class="fa-solid fa-circle"></i> CHANNEL 01 / READY
+  </div>
+  <h1 class="display-4 mb-3">PRESS PLAY.<br />GET LUCKY.</h1>
+  <p class="lead mb-4">
+    Your personal late-night broadcast for impossible watch decisions.
+  </p>
+  {% if not current_user.is_authenticated %}
+  <a href="{{ url_for('register') }}" class="btn btn-success btn-lg mx-2"
+    ><i class="fa-solid fa-user-plus"></i> Get Started</a
+  >
+  <a href="{{ url_for('login') }}" class="btn btn-outline-primary btn-lg mx-2"
+    ><i class="fa-solid fa-right-to-bracket"></i> Login</a
+  >
+  {% else %}
+  <a href="{{ url_for('picker') }}" class="btn btn-primary btn-lg mx-2"
+    ><i class="fa-solid fa-dice"></i> Pick an Episode</a
+  >
+  <a href="{{ url_for('favorites') }}" class="btn btn-warning btn-lg mx-2"
+    ><i class="fa-solid fa-star"></i> My Favorites</a
+  >
+  {% endif %}
 </div>
 {% endblock %}
