@@ -453,6 +453,14 @@ hr {
 .table tbody tr:hover {
   background: #ebe5ca;
 }
+.table-responsive {
+  border: 3px solid var(--ink);
+  overflow-x: auto;
+}
+.table-responsive .table {
+  margin-bottom: 0;
+  min-width: 620px;
+}
 
 .site-footer {
   align-items: center;
@@ -484,6 +492,16 @@ hr {
 
 @media (max-width: 768px) {
   .container {
+    max-width: 100%;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .site-nav .container {
+    padding-bottom: 0.75rem;
+    padding-top: 0.75rem;
+  }
+  .page-content {
+    padding-bottom: 2rem;
     padding-top: 1rem;
   }
   .col-md-2,
@@ -542,8 +560,9 @@ hr {
     display: none !important;
   }
   .home-hero {
-    min-height: 400px;
-    padding: 2rem 1.25rem;
+    margin-top: 0.5rem;
+    min-height: 0;
+    padding: 2rem 1.25rem 1.5rem;
   }
   .home-hero-heading {
     display: block;
@@ -568,8 +587,28 @@ hr {
     margin-top: 3rem;
   }
   .home-hero::after {
+    bottom: 0.75rem;
     right: 1rem;
-    top: 1rem;
+    top: auto;
+  }
+  .home-hero .btn {
+    margin: 0.25rem 0.15rem !important;
+  }
+  .card {
+    box-shadow: 5px 5px 0 var(--cyan);
+  }
+  .card-body {
+    padding: 1.25rem 1rem;
+  }
+  .row > * {
+    min-width: 0;
+  }
+  .form-control,
+  .form-select {
+    min-height: 3rem;
+  }
+  .table {
+    font-size: 1rem;
   }
   .list-group-item {
     align-items: flex-start !important;
@@ -584,15 +623,72 @@ hr {
   }
   .navbar-brand {
     font-size: 0.7rem;
+    max-width: calc(100% - 3.5rem);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .btn {
     font-size: 0.55rem;
     padding: 0.7rem 0.75rem;
   }
   .home-hero h1 {
-    font-size: 1.65rem;
+    font-size: clamp(1.45rem, 8vw, 1.65rem);
   }
   .home-hero .lead {
     font-size: 1.25rem;
+  }
+  .home-hero .eyebrow {
+    font-size: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  .home-hero::after {
+    font-size: 0.45rem;
+  }
+  .hero-channel {
+    font-size: 0.55rem;
+    padding: 0.55rem;
+  }
+  .home-hero .btn,
+  .card .btn-lg {
+    display: block;
+    margin: 0.65rem 0 !important;
+    width: 100%;
+  }
+  .home-console {
+    margin-top: 1.5rem;
+  }
+  .console-readout {
+    padding: 0.85rem 1rem;
+  }
+  .console-readout strong {
+    font-size: 0.58rem;
+  }
+  .home-manifest {
+    gap: 1.25rem;
+    margin-bottom: 1rem;
+    margin-top: 2.5rem;
+  }
+  .home-manifest h2 {
+    font-size: 0.7rem;
+  }
+  .home-manifest p {
+    font-size: 1.15rem;
+  }
+  .list-group-item {
+    padding: 0.85rem;
+  }
+  .list-group-item > span:last-child {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    width: 100%;
+  }
+  .list-group-item > span:last-child .btn {
+    margin: 0 !important;
+  }
+  .site-footer {
+    padding-left: 1rem;
+    padding-right: 1rem;
   }
 }
