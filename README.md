@@ -1,6 +1,6 @@
 # Episode Pickr
 
-A Flask web application that helps you pick random TV show episodes to watch. Never be stuck wondering what to watch again!
+A Flask web application that helps you pick random TV show episodes to watch. Never be stuck wondering what to watch again! The homepage also shows a live random episode preview from the shows in the database.
 
 ## Features
 
@@ -69,6 +69,29 @@ python app.py
 
 For Windows PowerShell, activate the environment with `venv\Scripts\Activate.ps1`.
 
+## Windows EXE
+
+Episode Pickr can run like a small self-hosted media server: double-click the packaged EXE, then use the browser UI at `http://127.0.0.1:5000`. The EXE starts a Waitress web server and opens the browser automatically. It does not bundle a browser or become a native desktop UI.
+
+From a Windows PowerShell prompt in the project folder, run:
+
+```powershell
+.\build_windows.bat
+```
+
+The script installs PyInstaller into the virtual environment and creates `dist\EpisodePickr.exe`. It packages the existing `icon.svg` as the application and tray icon. The EXE starts without a console window, opens the browser, and stays available from the system tray. Use the tray menu to reopen the app or exit it.
+
+To create a normal install-once Windows installer, install [Inno Setup](https://jrsoftware.org/isinfo.php), then run:
+
+```powershell
+.\build_windows.bat
+.\build_installer.bat
+```
+
+This creates `installer\EpisodePickr-Setup.exe`, which installs a Start Menu shortcut and optionally a desktop shortcut. The installer is per-user and does not require administrator rights. The SQLite database is stored beside the installed EXE, so back up `database.db` before uninstalling or upgrading. To include existing data, copy the current `database.db` into the installed application folder before launching it.
+
+Windows Defender or SmartScreen may show a warning for locally built unsigned executables. A code-signing certificate is needed for a smoother installer experience.
+
 ## Project Structure
 
 ```
@@ -83,6 +106,9 @@ episode_pickr/
 ├── static/                # CSS, JavaScript, and static assets
 ├── run.sh                 # Linux/macOS run script
 ├── run.bat                # Windows run script
+├── build_windows.bat      # Build a portable Windows EXE
+├── build_installer.bat    # Build the Inno Setup installer
+├── EpisodePickr.iss       # Inno Setup installer definition
 └── run.fish               # Fish shell run script
 ```
 

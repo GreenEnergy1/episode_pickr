@@ -10,21 +10,41 @@
   <p class="lead mb-4">
     Your personal late-night broadcast for impossible watch decisions.
   </p>
-  {% if not current_user.is_authenticated %}
-  <a href="{{ url_for('register') }}" class="btn btn-success btn-lg mx-2"
-    ><i class="fa-solid fa-user-plus"></i> Get Started</a
-  >
-  <a href="{{ url_for('login') }}" class="btn btn-outline-primary btn-lg mx-2"
-    ><i class="fa-solid fa-right-to-bracket"></i> Login</a
-  >
-  {% else %}
-  <a href="{{ url_for('picker') }}" class="btn btn-primary btn-lg mx-2"
-    ><i class="fa-solid fa-dice"></i> Pick an Episode</a
-  >
-  <a href="{{ url_for('favorites') }}" class="btn btn-warning btn-lg mx-2"
-    ><i class="fa-solid fa-star"></i> My Favorites</a
-  >
-  {% endif %}
+  <!-- Keep the primary and secondary actions aligned as one responsive group. -->
+  <div class="actions">
+    {% if not current_user.is_authenticated %}
+    <a href="#try-a-pick" class="btn btn-primary btn-lg mx-2"
+      ><i class="fa-solid fa-dice"></i> Try a Pick</a
+    >
+    <a href="{{ url_for('register') }}" class="btn btn-success btn-lg mx-2"
+      ><i class="fa-solid fa-user-plus"></i> Get Started</a
+    >
+    {% else %}
+    <a href="{{ url_for('picker') }}" class="btn btn-primary btn-lg mx-2"
+      ><i class="fa-solid fa-dice"></i> Pick an Episode</a
+    >
+    <a href="{{ url_for('favorites') }}" class="btn btn-warning btn-lg mx-2"
+      ><i class="fa-solid fa-star"></i> My Favorites</a
+    >
+    {% endif %}
+  </div>
+  <!-- Lightweight mock interaction keeps the homepage useful without backend state. -->
+  <div class="pick-demo" id="try-a-pick">
+    <button
+      type="button"
+      class="btn btn-success btn-lg"
+      id="random-pick-button"
+    >
+      <i class="fa-solid fa-bolt"></i> GET RANDOM EPISODE
+    </button>
+    <div class="pick-result" id="random-pick-result" hidden aria-live="polite">
+      <span class="pick-result-label"
+        ><i class="fa-solid fa-signal"></i> PICK LOCKED</span
+      >
+      <h2>Attack on Titan</h2>
+      <p>Warrior <strong>S1E6</strong></p>
+    </div>
+  </div>
 </div>
 <div class="home-console" aria-label="Episode Pickr broadcast status">
   <div class="console-readout">
@@ -40,21 +60,41 @@
     <strong><i class="fa-solid fa-circle"></i> LIVE</strong>
   </div>
 </div>
+<section class="database-readout" aria-label="Shows in database">
+  <span class="console-label">DATABASE / CONNECTED</span>
+  {% if shows %}
+  <strong
+    >{{ shows|length }} SHOW{% if shows|length != 1 %}S{% endif %}
+    LOADED</strong
+  >
+  <span>CHANNEL: {{ shows[0].title }}</span>
+  {% else %}
+  <strong>NO SHOWS LOADED</strong>
+  <span>Add a show to start your broadcast.</span>
+  {% endif %}
+</section>
 <section class="home-manifest">
   <div>
     <span class="manifest-index">01</span>
-    <h2>THE PICKER</h2>
-    <p>One button. One episode. No more scrolling forever.</p>
+    <h2>ADD YOUR SHOWS</h2>
+    <p>Build your personal broadcast queue with the shows you love.</p>
   </div>
   <div>
     <span class="manifest-index">02</span>
-    <h2>THE ARCHIVE</h2>
-    <p>Favorites and history stay close for the next broadcast.</p>
+    <h2>PRESS PICK</h2>
+    <p>Let the signal choose one episode when the menu gets too loud.</p>
   </div>
   <div>
     <span class="manifest-index">03</span>
-    <h2>THE SIGNAL</h2>
-    <p>A small, focused watch queue built for TV fans.</p>
+    <h2>WATCH INSTANTLY</h2>
+    <p>Get to the good part faster and start your next broadcast.</p>
   </div>
 </section>
+<script>
+  document
+    .getElementById("random-pick-button")
+    .addEventListener("click", function () {
+      document.getElementById("random-pick-result").hidden = false;
+    });
+</script>
 {% endblock %}

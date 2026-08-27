@@ -19,7 +19,7 @@
     />
     <link
       rel="stylesheet"
-      href="{{ url_for('static', filename='style.css') }}"
+      href="{{ url_for('static', filename='style.css', v=2) }}"
     />
   </head>
   <body>
@@ -39,41 +39,88 @@
         >
           <i class="fa-solid fa-bars"></i>
         </button>
-        <div class="nav-drawer collapse" id="primary-navigation">
+        <div
+          class="nav-drawer navbar-collapse collapse"
+          id="primary-navigation"
+        >
           <div class="nav-actions">
             {% if current_user.is_authenticated %}
-            <a
-              class="btn btn-outline-primary mx-1"
-              href="{{ url_for('dashboard') }}"
-              ><i class="fa-solid fa-gamepad"></i> Dashboard</a
-            >
-            <a
-              class="btn btn-outline-success mx-1"
-              href="{{ url_for('picker') }}"
-              ><i class="fa-solid fa-dice"></i> Pick</a
-            >
-            <a
-              class="btn btn-outline-warning mx-1"
-              href="{{ url_for('favorites') }}"
-              ><i class="fa-solid fa-star"></i> Favorites</a
-            >
-            <a class="btn btn-outline-info mx-1" href="{{ url_for('history') }}"
-              ><i class="fa-solid fa-clock-rotate-left"></i> History</a
-            >
-            <div class="nav-management">
+            <div class="nav-primary" aria-label="Watch">
+              <span class="nav-section-label">Watch</span>
+              <a
+                class="nav-link{% if request.endpoint == 'dashboard' %} is-active{% endif %}"
+                href="{{ url_for('dashboard') }}"
+                {%
+                if
+                request.endpoint=""
+                ="dashboard"
+                %}aria-current="page"
+                {%
+                endif
+                %}
+              >
+                <i class="fa-solid fa-gamepad"></i> Dashboard
+              </a>
+              <a
+                class="nav-link nav-link-featured{% if request.endpoint == 'picker' %} is-active{% endif %}"
+                href="{{ url_for('picker') }}"
+                {%
+                if
+                request.endpoint=""
+                ="picker"
+                %}aria-current="page"
+                {%
+                endif
+                %}
+              >
+                <i class="fa-solid fa-dice"></i> Pick an episode
+              </a>
+              <a
+                class="nav-link{% if request.endpoint == 'favorites' %} is-active{% endif %}"
+                href="{{ url_for('favorites') }}"
+                {%
+                if
+                request.endpoint=""
+                ="favorites"
+                %}aria-current="page"
+                {%
+                endif
+                %}
+              >
+                <i class="fa-solid fa-star"></i> Favorites
+              </a>
+              <a
+                class="nav-link{% if request.endpoint == 'history' %} is-active{% endif %}"
+                href="{{ url_for('history') }}"
+                {%
+                if
+                request.endpoint=""
+                ="history"
+                %}aria-current="page"
+                {%
+                endif
+                %}
+              >
+                <i class="fa-solid fa-clock-rotate-left"></i> History
+              </a>
+            </div>
+            <div class="nav-management" aria-label="Administration">
+              <span class="nav-section-label">Admin</span>
               {% if current_user.role in ['admin', 'dev'] %}
-              <a class="btn btn-outline-success" href="{{ url_for('shows') }}"
+              <a
+                class="nav-link{% if request.endpoint in ['shows', 'edit_show'] %} is-active{% endif %}"
+                href="{{ url_for('shows') }}"
                 ><i class="fa-solid fa-tv"></i> Manage Shows</a
               >
               {% endif %} {% if current_user.role == 'admin' %}
-              <a class="btn btn-outline-dark" href="{{ url_for('users') }}"
+              <a
+                class="nav-link{% if request.endpoint == 'users' %} is-active{% endif %}"
+                href="{{ url_for('users') }}"
                 ><i class="fa-solid fa-users"></i> Manage Users</a
               >
               {% endif %}
             </div>
-            <a
-              class="btn btn-outline-danger mx-1"
-              href="{{ url_for('logout') }}"
+            <a class="nav-link nav-link-logout" href="{{ url_for('logout') }}"
               ><i class="fa-solid fa-power-off"></i> Logout</a
             >
             {% else %}

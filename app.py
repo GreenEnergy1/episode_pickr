@@ -30,7 +30,8 @@ def create_tables():
 
 @app.route("/")
 def index():
-    return render_template("index.html")
+    shows = Show.query.order_by(Show.title.asc()).all()
+    return render_template("index.html", shows=shows)
 
 @app.route("/register", methods=["GET", "POST"])
 def register():

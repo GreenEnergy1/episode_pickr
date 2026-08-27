@@ -17,7 +17,9 @@
 }
 html,
 body {
+  max-width: 100%;
   min-height: 100%;
+  overflow-x: hidden;
 }
 body {
   background: var(--night);
@@ -28,6 +30,7 @@ body {
   font-size: 20px;
   line-height: 1.2;
   min-height: 100vh;
+  width: 100%;
 }
 body::before {
   background: repeating-linear-gradient(
@@ -152,7 +155,11 @@ h5 {
   gap: 0.35rem;
 }
 .container {
+  margin-left: auto;
+  margin-right: auto;
   max-width: 1120px;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
   position: relative;
   z-index: 1;
 }
@@ -202,6 +209,7 @@ h5 {
   min-height: 480px;
   padding: clamp(2rem, 8vw, 6rem);
   position: relative;
+  width: 100%;
 }
 .home-hero::after {
   color: var(--ink);
@@ -222,6 +230,10 @@ h5 {
   display: flex;
   gap: 1.5rem;
   justify-content: space-between;
+  min-width: 0;
+}
+.home-hero-heading h1 {
+  min-width: 0;
 }
 .hero-channel {
   border: 3px solid var(--ink);
@@ -280,6 +292,25 @@ h5 {
   color: var(--pink);
   font-size: 0.5rem;
 }
+.database-readout {
+  align-items: center;
+  border-bottom: 2px solid var(--cyan);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  justify-content: space-between;
+  margin-top: 1.5rem;
+  padding: 0.8rem 0;
+}
+.database-readout strong {
+  color: var(--screen);
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.6rem;
+}
+.database-readout > span:last-child {
+  color: var(--muted);
+  font-size: 1.15rem;
+}
 .home-manifest {
   border-top: 3px solid var(--cyan);
   display: grid;
@@ -297,6 +328,49 @@ h5 {
   font-size: 1.25rem;
   margin: 0;
   max-width: 250px;
+}
+.pick-demo {
+  margin: 1.5rem auto 0;
+  max-width: 680px;
+  text-align: center;
+}
+.pick-demo .btn {
+  font-size: 0.75rem;
+  padding: 1rem 1.25rem;
+}
+.pick-result {
+  animation: pick-result-in 0.35s ease-out both;
+  background: var(--screen);
+  border: 4px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--cyan);
+  color: var(--ink);
+  margin: 1.5rem auto 0;
+  max-width: 520px;
+  padding: 1.25rem;
+  text-align: left;
+}
+.pick-result-label {
+  color: #168589;
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.55rem;
+}
+.pick-result h2 {
+  font-size: 1rem;
+  margin: 0.9rem 0 0.5rem;
+}
+.pick-result p {
+  font-size: 1.35rem;
+  margin: 0;
+}
+@keyframes pick-result-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .btn {
@@ -567,6 +641,15 @@ hr {
   .home-hero-heading {
     display: block;
   }
+  .home-hero .actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .home-hero .actions .btn {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    width: 100%;
+  }
   .hero-channel {
     display: inline-block;
     margin-bottom: 1rem;
@@ -574,6 +657,13 @@ hr {
   .home-console,
   .home-manifest {
     grid-template-columns: 1fr;
+  }
+  .database-readout {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .home-manifest > div {
+    min-width: 0;
   }
   .console-readout {
     border-bottom: 2px solid var(--ink);
@@ -654,6 +744,9 @@ hr {
     display: block;
     margin: 0.65rem 0 !important;
     width: 100%;
+  }
+  .pick-demo .btn {
+    font-size: 0.58rem;
   }
   .home-console {
     margin-top: 1.5rem;

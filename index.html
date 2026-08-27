@@ -6,9 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Episode Pickr is a personal broadcast console for choosing what to watch next."
+      content="Episode Pickr is a Flask app for organizing TV shows, tracking watch history, and choosing your next unwatched episode."
     />
-    <title>Episode Pickr | Your Next Watch</title>
+    <title>Episode Pickr | Your Next Unwatched Episode</title>
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap"
@@ -35,6 +35,7 @@
       }
 
       html {
+        max-width: 100%;
         overflow-x: hidden;
         scroll-behavior: smooth;
       }
@@ -48,6 +49,7 @@
         margin: 0;
         min-height: 100vh;
         overflow-x: hidden;
+        width: 100%;
       }
 
       body::before {
@@ -73,6 +75,7 @@
         margin: 0 auto;
         max-width: 1240px;
         padding: 0 2rem;
+        width: 100%;
       }
 
       .site-header {
@@ -194,6 +197,7 @@
         color: var(--ink);
         padding: 1.25rem;
         transform: rotate(1deg);
+        width: 100%;
       }
 
       .signal-card-top,
@@ -233,6 +237,50 @@
 
       .signal-card-row strong {
         color: var(--screen);
+      }
+
+      /* Keep the primary action and its result together in the first viewport. */
+      .pick-demo {
+        margin-top: 1.5rem;
+        max-width: 520px;
+      }
+
+      .pick-result {
+        animation: pick-result-in 0.35s ease-out both;
+        background: var(--screen);
+        border: 3px solid var(--ink);
+        box-shadow: 5px 5px 0 var(--cyan);
+        color: var(--ink);
+        margin-top: 1.25rem;
+        padding: 1rem;
+      }
+
+      .pick-result-label {
+        color: var(--cyan);
+        font-family: "Press Start 2P", monospace;
+        font-size: 0.5rem;
+      }
+
+      .pick-result h2 {
+        color: var(--ink);
+        font-size: 0.8rem;
+        margin: 1rem 0 0.5rem;
+      }
+
+      .pick-result p {
+        font-size: 1.3rem;
+        margin: 0;
+      }
+
+      @keyframes pick-result-in {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
       }
 
       .console {
@@ -468,15 +516,43 @@
       <main>
         <section class="hero" aria-labelledby="product-title">
           <div class="hero-copy">
-            <div class="eyebrow">YOUR PERSONAL WATCH BROADCAST</div>
+            <div class="eyebrow">A FLASK APP FOR YOUR WATCHLIST</div>
             <h1 id="product-title">STOP SCROLLING.<br />START WATCHING.</h1>
             <p>
-              Episode Pickr cuts through the endless queue and sends one
-              unwatched episode straight to your screen.
+              Episode Pickr keeps your shows, seasons, favorites, and watch
+              history together, then picks one unwatched episode for you.
             </p>
             <div class="actions">
+              <div class="pick-demo" id="try-a-pick">
+                <button
+                  class="button button-primary"
+                  id="random-pick-button"
+                  type="button"
+                >
+                  <i class="fa-solid fa-dice"></i> GET RANDOM EPISODE
+                </button>
+                <div
+                  class="pick-result"
+                  id="random-pick-result"
+                  hidden
+                  aria-live="polite"
+                >
+                  <span class="pick-result-label"
+                    ><i class="fa-solid fa-signal"></i> PICK LOCKED</span
+                  >
+                  <h2 id="random-show">Attack on Titan</h2>
+                  <p id="random-episode">Warrior <strong>S1E6</strong></p>
+                </div>
+              </div>
               <a
                 class="button button-primary"
+                href="installer/EpisodePickr-Setup.exe"
+                download
+              >
+                <i class="fa-solid fa-download"></i> DOWNLOAD FOR WINDOWS
+              </a>
+              <a
+                class="button button-secondary"
                 href="https://github.com/GreenEnergy1/episode_pickr"
                 target="_blank"
                 rel="noreferrer"
@@ -491,66 +567,108 @@
               <span>EP-01 / PICK CONSOLE</span>
               <i class="fa-solid fa-satellite-dish"></i>
             </div>
-            <h2>NO REPEATS.</h2>
-            <p>Your watch history keeps every pick moving forward.</p>
+            <h2>YOUR NEXT EPISODE.</h2>
+            <p>
+              Keep your queue organized and let the picker handle the decision
+              fatigue.
+            </p>
             <div class="signal-card-row">
-              <span>QUEUE</span><strong>READY</strong>
+              <span>APP TYPE</span><strong>FLASK</strong>
             </div>
             <div class="signal-card-row">
-              <span>MODE</span><strong>RANDOM</strong>
+              <span>DATA</span><strong>LOCAL</strong>
             </div>
             <div class="signal-card-row">
-              <span>STATUS</span><strong>ON AIR</strong>
+              <span>PICK MODE</span><strong>UNWATCHED</strong>
             </div>
           </aside>
         </section>
 
         <section class="console" aria-label="Product status">
           <div class="console-item">
-            <span class="console-label">01 / PICK</span>
-            <strong>ONE EPISODE</strong>
+            <span class="console-label">01 / ORGANIZE</span>
+            <strong>YOUR SHOWS</strong>
           </div>
           <div class="console-item">
             <span class="console-label">02 / REMEMBER</span>
-            <strong>NO REPLAYS</strong>
+            <strong>WATCH HISTORY</strong>
           </div>
           <div class="console-item">
-            <span class="console-label">03 / RETURN</span>
-            <strong><i class="fa-solid fa-circle"></i> ANY SCREEN</strong>
+            <span class="console-label">03 / DECIDE</span>
+            <strong><i class="fa-solid fa-dice"></i> NEXT EPISODE</strong>
           </div>
         </section>
 
-        <section class="manifest" aria-label="Product features">
+        <section class="manifest" aria-label="How it works">
           <article>
-            <span class="manifest-index">A / THE PICKER</span>
-            <h2>PRESS PLAY</h2>
+            <span class="manifest-index">01 / START</span>
+            <h2>ADD YOUR SHOWS</h2>
             <p>
-              A fast random pick for the nights when every choice feels like
-              work.
+              Add shows, seasons, and episode counts to build your personal
+              library.
             </p>
           </article>
           <article>
-            <span class="manifest-index">B / THE ARCHIVE</span>
-            <h2>KEEP SCORE</h2>
+            <span class="manifest-index">02 / PICK</span>
+            <h2>PRESS PICK</h2>
             <p>
-              Favorites and watch history give your queue a memory of its own.
+              Get a random unwatched episode from the shows in your library.
             </p>
           </article>
           <article>
-            <span class="manifest-index">C / THE CHANNEL</span>
-            <h2>STAY TUNED</h2>
+            <span class="manifest-index">03 / WATCH</span>
+            <h2>WATCH INSTANTLY</h2>
             <p>
-              Save shows, browse individual episodes, and keep the broadcast
-              moving.
+              Open the pick, watch it, and keep your history ready for next
+              time.
             </p>
           </article>
         </section>
       </main>
 
       <footer class="site-footer">
-        <span>EPISODE PICKR &middot; ON AIR FOR TV FANS</span>
+        <span>EPISODE PICKR &middot; LOCAL WATCHLIST MANAGEMENT</span>
         <strong><i class="fa-solid fa-circle"></i> SIGNAL ACTIVE</strong>
       </footer>
     </div>
+    <script>
+      const episodes = [
+        ["Attack on Titan", "Warrior", "S1E6"],
+        ["The Office", "Dinner Party", "S4E13"],
+        ["Stranger Things", "The Gate", "S2E9"],
+        ["Avatar: The Last Airbender", "The Storm", "S1E12"],
+        ["Breaking Bad", "Ozymandias", "S5E14"],
+        ["Community", "Remedial Chaos Theory", "S3E4"],
+        ["Arcane", "When These Walls Come Tumbling Down", "S1E7"],
+        ["The Bear", "Fishes", "S2E6"],
+        ["Fullmetal Alchemist: Brotherhood", "Again", "S1E1"],
+        ["Parks and Recreation", "Flu Season", "S3E2"],
+        ["Doctor Who", "Blink", "S3E10"],
+        ["Severance", "The We We Are", "S1E9"],
+        ["Cowboy Bebop", "Ballad of Fallen Angels", "S1E5"],
+        ["The Good Place", "Whenever You're Ready", "S4E13"],
+        ["Ted Lasso", "The Hope That Kills You", "S1E9"],
+      ];
+      let lastPick = -1;
+
+      document
+        .getElementById("random-pick-button")
+        .addEventListener("click", function () {
+          let pick = Math.floor(Math.random() * episodes.length);
+          while (episodes.length > 1 && pick === lastPick) {
+            pick = Math.floor(Math.random() * episodes.length);
+          }
+          lastPick = pick;
+          const [show, episode, code] = episodes[pick];
+          document.getElementById("random-show").textContent = show;
+          document.getElementById("random-episode").innerHTML =
+            `${episode} <strong>${code}</strong>`;
+          const result = document.getElementById("random-pick-result");
+          result.hidden = false;
+          result.style.animation = "none";
+          result.offsetHeight;
+          result.style.animation = "";
+        });
+    </script>
   </body>
 </html>

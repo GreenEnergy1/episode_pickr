@@ -48,3 +48,17 @@ instance/
 *.db
 *.sqlite
 *.sqlite3
+
+# Tests, coverage, and local tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+coverage.xml
+*.log
+
+# Local build and installer output
+installer/*.exe
+installer/*.zip
+*.spec.bak
